@@ -63,7 +63,7 @@ Headless flags are currently ignored because playwrightauthor always operates Ch
 Before using Google Deep Research, you need to:
 
 1. **Login to Google**: Open https://gemini.google.com in your browser and sign in
-2. **Browser profiles**: PlayPi relies on playwrightauthor-managed profiles, so you only need to login once in the selected profile
+1. **Browser profiles**: PlayPi relies on playwrightauthor-managed profiles, so you only need to login once in the selected profile
 
 ### System Requirements
 
@@ -88,6 +88,7 @@ Before using Google Deep Research, you need to:
 Perform Google Gemini Deep Research on a given prompt.
 
 **Parameters:**
+
 - `prompt` (str): Research query or question
 - `headless` (bool): Retained for compatibility; playwrightauthor currently launches Chrome in headed mode (default: True)
 - `timeout` (int): Maximum wait time in seconds (default: 600)
@@ -95,9 +96,11 @@ Perform Google Gemini Deep Research on a given prompt.
 - `profile` (str): Browser profile name managed by playwrightauthor (default: `"default"`)
 
 **Returns:**
+
 - `str`: Research results formatted as Markdown
 
 **Raises:**
+
 - `AuthenticationError`: Not logged in to Google/Gemini
 - `PlayPiTimeoutError`: Research exceeded timeout limit
 - `ProviderError`: UI elements not found or changed

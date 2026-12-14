@@ -7,10 +7,10 @@ PlayPi is a modular Python package that provides simple, accessible functions fo
 ## Core Objectives
 
 1. **Simplicity**: Provide single-function calls for complex LLM interactions
-2. **Modularity**: Support multiple LLM providers through a unified interface
-3. **Reliability**: Leverage proven browser automation patterns from existing projects
-4. **Session Management**: Maintain persistent authentication and conversation contexts
-5. **Cross-Platform**: Work consistently across Windows, macOS, and Linux
+1. **Modularity**: Support multiple LLM providers through a unified interface
+1. **Reliability**: Leverage proven browser automation patterns from existing projects
+1. **Session Management**: Maintain persistent authentication and conversation contexts
+1. **Cross-Platform**: Work consistently across Windows, macOS, and Linux
 
 ## Reference Implementation
 
@@ -53,6 +53,7 @@ src/playpi/
 Based on proven patterns from PlaywrightAuthor and geminpy projects:
 
 #### `manager.py`
+
 - **Purpose**: Manage browser lifecycle, installation, and process management
 - **Key Features**:
   - Automatic Chrome for Testing installation
@@ -62,6 +63,7 @@ Based on proven patterns from PlaywrightAuthor and geminpy projects:
   - Platform-specific optimizations (macOS GPU sandbox, Windows viewport, Linux headless)
 
 #### `automation.py`
+
 - **Purpose**: Core automation functions and element interaction
 - **Key Features**:
   - Role-based element selection for reliability
@@ -75,6 +77,7 @@ Based on proven patterns from PlaywrightAuthor and geminpy projects:
 Each provider module implements the standardized interface for specific LLM services:
 
 #### `base.py` - Abstract Provider Interface
+
 ```python
 class BaseLLMProvider:
     async def open_chat(self, **kwargs) -> Page
@@ -86,6 +89,7 @@ class BaseLLMProvider:
 #### Provider-Specific Implementations
 
 **`gemini.py`** - Google Gemini Provider
+
 - Navigate to gemini.google.com
 - Handle Google authentication flows
 - Support for Deep Research mode activation
@@ -93,6 +97,7 @@ class BaseLLMProvider:
 - Based on patterns from `playwright-google-deep-research.py`
 
 **`chatgpt.py`** - OpenAI ChatGPT Provider
+
 - Navigate to chat.openai.com
 - Handle OpenAI authentication
 - Support for different model selection
@@ -100,6 +105,7 @@ class BaseLLMProvider:
 - Response streaming handling
 
 **`claude.py`** - Anthropic Claude Provider
+
 - Navigate to claude.ai
 - Handle Anthropic authentication
 - Support for document uploads
@@ -132,6 +138,7 @@ class PlayPiConfig:
 ```
 
 Platform-specific configurations:
+
 - **macOS**: Disable GPU sandbox for Apple Silicon compatibility
 - **Windows**: Optimized viewport dimensions
 - **Linux**: Headless mode for server environments
@@ -141,18 +148,21 @@ Platform-specific configurations:
 Leveraging proven patterns from existing projects:
 
 #### `paths.py`
+
 - Cross-platform directory management using `platformdirs`
 - Browser installation paths
 - User data and configuration directories
 - Session storage locations
 
 #### `serialization.py`
+
 - Custom JSON serializers for datetime objects
 - Pydantic model serialization support
 - Conversation history persistence
 - Response caching mechanisms
 
 #### `logger.py`
+
 - Loguru-based structured logging
 - Configurable verbosity levels
 - Debug mode with screenshot capture
@@ -207,32 +217,37 @@ response = await chat_with_gemini(
 ## Implementation Strategy
 
 ### Phase 1: Core Infrastructure
+
 1. Set up browser management based on PlaywrightAuthor patterns
-2. Implement cross-platform path management
-3. Create base provider interface
-4. Add basic logging and configuration
+1. Implement cross-platform path management
+1. Create base provider interface
+1. Add basic logging and configuration
 
 ### Phase 2: Provider Implementation
+
 1. Implement Gemini provider based on existing script
-2. Add ChatGPT provider with OpenAI authentication
-3. Create Claude provider with Anthropic integration
-4. Test cross-provider functionality
+1. Add ChatGPT provider with OpenAI authentication
+1. Create Claude provider with Anthropic integration
+1. Test cross-provider functionality
 
 ### Phase 3: Session Management
+
 1. Implement connection pooling system
-2. Add session persistence and reuse
-3. Create health monitoring and recovery
-4. Optimize resource management
+1. Add session persistence and reuse
+1. Create health monitoring and recovery
+1. Optimize resource management
 
 ### Phase 4: Advanced Features
+
 1. Add conversation history tracking
-2. Implement response caching
-3. Create CLI interface using Fire
-4. Add performance monitoring and benchmarks
+1. Implement response caching
+1. Create CLI interface using Fire
+1. Add performance monitoring and benchmarks
 
 ## Error Handling
 
 ### Exception Hierarchy
+
 ```python
 class PlayPiError(Exception): pass
 class BrowserError(PlayPiError): pass
@@ -243,6 +258,7 @@ class TimeoutError(PlayPiError): pass
 ```
 
 ### Recovery Strategies
+
 - **Browser Crashes**: Automatic browser restart and session recovery
 - **Authentication Failures**: Clear guidance for re-authentication
 - **Network Issues**: Retry logic with exponential backoff
@@ -252,6 +268,7 @@ class TimeoutError(PlayPiError): pass
 ## Dependencies
 
 ### Core Dependencies
+
 - `playwright` - Browser automation
 - `pydantic` - Data validation and serialization
 - `platformdirs` - Cross-platform path management
@@ -260,6 +277,7 @@ class TimeoutError(PlayPiError): pass
 - `rich` - Terminal output formatting
 
 ### Optional Dependencies
+
 - `pytest` - Testing framework
 - `pytest-cov` - Coverage reporting
 - `pytest-asyncio` - Async test support
@@ -268,14 +286,17 @@ class TimeoutError(PlayPiError): pass
 ## Testing Strategy
 
 ### Test Categories
+
 1. **Unit Tests**: Individual function testing with mocks
-2. **Integration Tests**: End-to-end provider testing
-3. **Cross-Platform Tests**: Compatibility across operating systems
-4. **Performance Tests**: Response time and resource usage benchmarks
-5. **Browser Tests**: Real browser automation validation
+1. **Integration Tests**: End-to-end provider testing
+1. **Cross-Platform Tests**: Compatibility across operating systems
+1. **Performance Tests**: Response time and resource usage benchmarks
+1. **Browser Tests**: Real browser automation validation
 
 ### Test Infrastructure
+
 Based on Virginia Clemm Poe's comprehensive test suite:
+
 - Browser lifecycle testing
 - Session persistence validation
 - Authentication flow testing
@@ -285,6 +306,7 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 ## Security Considerations
 
 ### Best Practices
+
 - **Browser Isolation**: Separate profiles for different accounts
 - **Local Operation**: All automation happens locally via CDP
 - **No Credential Storage**: Store only email preferences, not passwords
@@ -292,6 +314,7 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 - **Resource Cleanup**: Ensure browsers and connections are properly closed
 
 ### Privacy Protection
+
 - **User Data Control**: Clear control over data storage locations
 - **Profile Management**: Isolated profiles prevent cross-contamination
 - **Cache Management**: Configurable cache retention policies
@@ -300,18 +323,21 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 ## Performance Optimization
 
 ### Connection Pooling
+
 - Reuse browser instances across multiple interactions
 - Maintain authenticated sessions to avoid re-login
 - Implement LRU eviction for resource management
 - Platform-specific pool sizing based on system capabilities
 
 ### Caching Strategy
+
 - Cache frequently used responses with TTL
 - Store conversation contexts for session continuity
 - Implement intelligent cache invalidation
 - Support for custom cache backends
 
 ### Resource Management
+
 - Automatic garbage collection for browser instances
 - Memory monitoring and leak prevention
 - Process cleanup on abnormal termination
@@ -320,12 +346,14 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 ## Documentation
 
 ### User Documentation
+
 - Quick start guide with common examples
 - Provider-specific setup instructions
 - Configuration reference
 - Troubleshooting guide
 
 ### Developer Documentation
+
 - Architecture overview
 - Adding new providers
 - Contributing guidelines
@@ -334,13 +362,15 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 ## Future Extensions
 
 ### Planned Features
+
 1. **Multi-Modal Support**: Image, audio, and video input handling
-2. **Streaming Responses**: Real-time response streaming for long outputs
-3. **Conversation Templates**: Pre-defined prompt templates and workflows
-4. **Plugin System**: Third-party provider integration framework
-5. **Monitoring Dashboard**: Web-based session and performance monitoring
+1. **Streaming Responses**: Real-time response streaming for long outputs
+1. **Conversation Templates**: Pre-defined prompt templates and workflows
+1. **Plugin System**: Third-party provider integration framework
+1. **Monitoring Dashboard**: Web-based session and performance monitoring
 
 ### Provider Expansion
+
 - **Perplexity**: Web search integration
 - **Cohere**: Enterprise AI capabilities
 - **Hugging Face**: Open model integration
@@ -350,25 +380,28 @@ Based on Virginia Clemm Poe's comprehensive test suite:
 ## Success Criteria
 
 ### Functional Requirements
+
 1. ✓ Single function calls for LLM interactions
-2. ✓ Support for major LLM providers (Gemini, ChatGPT, Claude)
-3. ✓ Cross-platform compatibility
-4. ✓ Session persistence and reuse
-5. ✓ Robust error handling and recovery
+1. ✓ Support for major LLM providers (Gemini, ChatGPT, Claude)
+1. ✓ Cross-platform compatibility
+1. ✓ Session persistence and reuse
+1. ✓ Robust error handling and recovery
 
 ### Performance Requirements
+
 1. ✓ < 5 second initial session startup
-2. ✓ < 2 second subsequent interactions
-3. ✓ Support for concurrent sessions
-4. ✓ Memory usage < 200MB per session
-5. ✓ 99% success rate for basic interactions
+1. ✓ < 2 second subsequent interactions
+1. ✓ Support for concurrent sessions
+1. ✓ Memory usage < 200MB per session
+1. ✓ 99% success rate for basic interactions
 
 ### Quality Requirements
+
 1. ✓ 90%+ test coverage
-2. ✓ Type hints throughout codebase
-3. ✓ Comprehensive documentation
-4. ✓ Zero-dependency core functions
-5. ✓ Semantic versioning compliance
+1. ✓ Type hints throughout codebase
+1. ✓ Comprehensive documentation
+1. ✓ Zero-dependency core functions
+1. ✓ Semantic versioning compliance
 
 ## Conclusion
 

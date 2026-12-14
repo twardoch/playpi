@@ -31,7 +31,9 @@ playpi/
 This function will automate the process of performing a "Deep Research" query in Google Gemini.
 
 - **Location:** `playpi.functions.google`
+
 - **Signature:**
+
   ```python
   def google_deep_research(
       input_prompt: str,
@@ -39,37 +41,42 @@ This function will automate the process of performing a "Deep Research" query in
       timeout: int = 600
   ) -> str:
   ```
+
 - **Description:**
   Initiates a "Deep Research" task on Google Gemini using the provided prompt. It waits for the research to complete, copies the result, converts it to Markdown, and returns it.
 
 - **Parameters:**
+
   - `input_prompt` (str): The text prompt to be used for the research.
   - `headless` (bool, optional): If `True`, the browser will run in the background. If `False`, the browser window will be visible. Defaults to `True`.
   - `timeout` (int, optional): The maximum time in seconds to wait for the research to complete. Defaults to 600 (10 minutes).
 
 - **Returns:**
+
   - `str`: The research result formatted as a Markdown string.
 
 - **Raises:**
+
   - `playpi.exceptions.LoginError`: If authentication with `playwrightauthor` fails.
   - `playpi.exceptions.NavigationError`: If the Gemini web application cannot be loaded.
   - `playpi.exceptions.ElementNotFoundError`: If a critical UI element cannot be found, suggesting a change in the website's layout.
   - `playpi.exceptions.TimeoutError`: If the research does not complete within the specified `timeout`.
 
 - **High-Level Implementation Steps:**
-  1.  Use the `core` module to get an authenticated `playwright` page instance for Google.
-  2.  Navigate to `https://gemini.google.com/`.
-  3.  Locate the prompt text area and enter the `input_prompt`.
-  4.  Click the "Tools" button to open the tools menu.
-  5.  Select the "Deep Research" option.
-  6.  Click the "Send message" button to submit the prompt.
-  7.  Wait for the "Deep Research confirmation" widget to appear and click the confirm button.
-  8.  Wait until the research is complete. This will be determined by the appearance of an "export" or "copy" button in the results panel. This wait must be subject to the `timeout` parameter.
-  9.  Once the results are ready, click the "Export" or "Copy" button to copy the content to the clipboard. The content is expected to be in HTML format.
-  10. Retrieve the HTML content from the clipboard.
-  11. Use a library like `html2text` to convert the HTML content into clean Markdown.
-  12. Return the resulting Markdown string.
-  13. Ensure the browser context is properly closed.
+
+  1. Use the `core` module to get an authenticated `playwright` page instance for Google.
+  1. Navigate to `https://gemini.google.com/`.
+  1. Locate the prompt text area and enter the `input_prompt`.
+  1. Click the "Tools" button to open the tools menu.
+  1. Select the "Deep Research" option.
+  1. Click the "Send message" button to submit the prompt.
+  1. Wait for the "Deep Research confirmation" widget to appear and click the confirm button.
+  1. Wait until the research is complete. This will be determined by the appearance of an "export" or "copy" button in the results panel. This wait must be subject to the `timeout` parameter.
+  1. Once the results are ready, click the "Export" or "Copy" button to copy the content to the clipboard. The content is expected to be in HTML format.
+  1. Retrieve the HTML content from the clipboard.
+  1. Use a library like `html2text` to convert the HTML content into clean Markdown.
+  1. Return the resulting Markdown string.
+  1. Ensure the browser context is properly closed.
 
 ## 5. Dependencies
 
